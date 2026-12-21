@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Profile Finder</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <h1>GitHub Profile Finder</h1>
+    <p class="subtitle">Type a GitHub username to see their public profile.</p>
+
+    <form id="search-form" novalidate>
+      <label for="username-input">Username</label>
+      <div class="search-row">
+        <input id="username-input" type="text" placeholder="e.g. octocat" autocomplete="off">
+        <button type="submit">Search</button>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+
+    <section id="profile" class="profile" hidden>
+      <img id="avatar" class="avatar" src="" alt="">
+      <div class="profile-info">
+        <h2 id="name"></h2>
+        <a id="profile-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <p id="bio" class="bio"></p>
+      </div>
+      <ul class="stats">
+        <li><strong id="followers">0</strong><span>Followers</span></li>
+        <li><strong id="following">0</strong><span>Following</span></li>
+        <li><strong id="repos">0</strong><span>Repositories</span></li>
+      </ul>
+    </section>
+
+    <section id="recent" class="recent" hidden>
+      <h3>Recent searches</h3>
+      <ul id="recent-list" class="recent-list"></ul>
+    </section>
+  </main>
+</body>
+</html>
