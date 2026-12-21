@@ -18,5 +18,13 @@ const recentListEl = document.querySelector("#recent-list");
 // ===== 2. EVENT LISTENERS =====
 searchForm.addEventListener("submit", function (event) {
   event.preventDefault();
-  console.log("Form submitted");
+    const username = usernameInput.value.trim();
+
+  if (username === "") {
+    statusEl.textContent = "Please enter a GitHub username.";
+    statusEl.classList.add("error");
+    return;
+  }
+
+  console.log("Searching for:", username);
 });
