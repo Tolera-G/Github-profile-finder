@@ -15,3 +15,8 @@ const reposEl = document.querySelector("#repos");
 
 const recentEl = document.querySelector("#recent");
 const recentListEl = document.querySelector("#recent-list");
+// ===== 2. EVENT LISTENERS =====
+searchForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  console.log("Form submitted");
+});
