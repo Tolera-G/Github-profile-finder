@@ -39,7 +39,7 @@ function hideLoading() {
 function hideProfile() {
   profileEl.hidden = true;
 }
-// ===== 2. EVENT LISTENERS =====
+// ===== 3. EVENT LISTENERS =====
 searchForm.addEventListener("submit", function (event) {
   event.preventDefault();
     const username = usernameInput.value.trim();
