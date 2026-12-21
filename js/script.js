@@ -25,6 +25,11 @@ searchForm.addEventListener("submit", function (event) {
     statusEl.classList.add("error");
     return;
   }
-
+  const validUsername = /^[a-zA-Z0-9-]{1,39}$/;
+  if (!validUsername.test(username)) {
+    statusEl.textContent = "Usernames use only letters, numbers and hyphens (max 39).";
+    statusEl.classList.add("error");
+    return;
+  }
   console.log("Searching for:", username);
 });
