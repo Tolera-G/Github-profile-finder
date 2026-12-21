@@ -44,18 +44,15 @@ searchForm.addEventListener("submit", function (event) {
   event.preventDefault();
     const username = usernameInput.value.trim();
 
-  if (username === "") {
-    statusEl.textContent = "Please enter a GitHub username.";
-    statusEl.classList.add("error");
+    if (username === "") {
+    showError("Please enter a GitHub username.");
     return;
   }
   const validUsername = /^[a-zA-Z0-9-]{1,39}$/;
-  if (!validUsername.test(username)) {
-    statusEl.textContent = "Usernames use only letters, numbers and hyphens (max 39).";
-    statusEl.classList.add("error");
+    if (!validUsername.test(username)) {
+    showError("Usernames use only letters, numbers and hyphens (max 39).");
     return;
   }
-    statusEl.textContent = "";
-  statusEl.classList.remove("error");
+    clearStatus();
   console.log("Searching for:", username);
 });
