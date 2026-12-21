@@ -42,17 +42,20 @@ function hideProfile() {
 // ===== 3. EVENT LISTENERS =====
 searchForm.addEventListener("submit", function (event) {
   event.preventDefault();
-    const username = usernameInput.value.trim();
 
-    if (username === "") {
+  const username = usernameInput.value.trim();
+
+  if (username === "") {
     showError("Please enter a GitHub username.");
     return;
   }
+
   const validUsername = /^[a-zA-Z0-9-]{1,39}$/;
-    if (!validUsername.test(username)) {
+  if (!validUsername.test(username)) {
     showError("Usernames use only letters, numbers and hyphens (max 39).");
     return;
   }
-    clearStatus();
+
+  clearStatus();
   console.log("Searching for:", username);
 });
