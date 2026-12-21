@@ -15,6 +15,16 @@ const reposEl = document.querySelector("#repos");
 
 const recentEl = document.querySelector("#recent");
 const recentListEl = document.querySelector("#recent-list");
+// ===== 2. UI HELPERS =====
+function showError(message) {
+  statusEl.textContent = message;
+  statusEl.classList.add("error");
+}
+
+function clearStatus() {
+  statusEl.textContent = "";
+  statusEl.classList.remove("error");
+}
 // ===== 2. EVENT LISTENERS =====
 searchForm.addEventListener("submit", function (event) {
   event.preventDefault();
