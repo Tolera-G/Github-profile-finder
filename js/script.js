@@ -36,6 +36,9 @@ function hideLoading() {
   searchButton.disabled = false;
   usernameInput.disabled = false;
 }
+function hideProfile() {
+  profileEl.hidden = true;
+}
 // ===== 2. EVENT LISTENERS =====
 searchForm.addEventListener("submit", function (event) {
   event.preventDefault();
