@@ -1,0 +1,17 @@
+// ===== 1. DOM SELECTORS =====
+const searchForm = document.querySelector("#search-form");
+const usernameInput = document.querySelector("#username-input");
+const searchButton = searchForm.querySelector("button");
+const statusEl = document.querySelector("#status");
+
+const profileEl = document.querySelector("#profile");
+const avatarEl = document.querySelector("#avatar");
+const nameEl = document.querySelector("#name");
+const profileLinkEl = document.querySelector("#profile-link");
+const bioEl = document.querySelector("#bio");
+const followersEl = document.querySelector("#followers");
+const followingEl = document.querySelector("#following");
+const reposEl = document.querySelector("#repos");
+
+const recentEl = document.querySelector("#recent");
+const recentListEl = document.querySelector("#recent-list");
