@@ -25,6 +25,17 @@ function clearStatus() {
   statusEl.textContent = "";
   statusEl.classList.remove("error");
 }
+function showLoading() {
+  clearStatus();
+  statusEl.textContent = "Loading...";
+  searchButton.disabled = true;
+  usernameInput.disabled = true;
+}
+
+function hideLoading() {
+  searchButton.disabled = false;
+  usernameInput.disabled = false;
+}
 // ===== 2. EVENT LISTENERS =====
 searchForm.addEventListener("submit", function (event) {
   event.preventDefault();
