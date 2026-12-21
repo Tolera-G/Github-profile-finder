@@ -31,5 +31,7 @@ searchForm.addEventListener("submit", function (event) {
     statusEl.classList.add("error");
     return;
   }
+    statusEl.textContent = "";
+  statusEl.classList.remove("error");
   console.log("Searching for:", username);
 });
