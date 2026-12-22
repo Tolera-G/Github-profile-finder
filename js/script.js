@@ -50,6 +50,9 @@ async function getGitHubUser(username) {
     if (response.status === 403 || response.status === 429) {
     throw new Error("Too many requests to GitHub. Please wait a while and try again.");
   }
+    if (!response.ok) {
+    throw new Error("GitHub returned an error (" + response.status + "). Please try again.");
+  }
 }
 // ===== 3. EVENT LISTENERS =====
 searchForm.addEventListener("submit", function (event) {
