@@ -39,6 +39,13 @@ function hideLoading() {
 function hideProfile() {
   profileEl.hidden = true;
 }
+// ===== 3. API =====
+const API_URL = "https://api.github.com/users/";
+
+async function getGitHubUser(username) {
+  const response = await fetch(API_URL + encodeURIComponent(username));
+  console.log(response.status, response.ok);
+}
 // ===== 3. EVENT LISTENERS =====
 searchForm.addEventListener("submit", function (event) {
   event.preventDefault();
