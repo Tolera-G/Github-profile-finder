@@ -53,7 +53,10 @@ async function getGitHubUser(username) {
     if (!response.ok) {
     throw new Error("GitHub returned an error (" + response.status + "). Please try again.");
   }
+  const data = await response.json();
+  return data;
 }
+  
 // ===== 3. EVENT LISTENERS =====
 searchForm.addEventListener("submit", function (event) {
   event.preventDefault();
