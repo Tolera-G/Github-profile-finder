@@ -44,7 +44,9 @@ const API_URL = "https://api.github.com/users/";
 
 async function getGitHubUser(username) {
   const response = await fetch(API_URL + encodeURIComponent(username));
-  console.log(response.status, response.ok);
+    if (response.status === 404) {
+    throw new Error('User "' + username + '" was not found.');
+  }
 }
 // ===== 3. EVENT LISTENERS =====
 searchForm.addEventListener("submit", function (event) {
