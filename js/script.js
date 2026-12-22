@@ -47,6 +47,9 @@ async function getGitHubUser(username) {
     if (response.status === 404) {
     throw new Error('User "' + username + '" was not found.');
   }
+    if (response.status === 403 || response.status === 429) {
+    throw new Error("Too many requests to GitHub. Please wait a while and try again.");
+  }
 }
 // ===== 3. EVENT LISTENERS =====
 searchForm.addEventListener("submit", function (event) {
