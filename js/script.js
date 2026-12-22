@@ -62,7 +62,7 @@ async function getGitHubUser(username) {
   return data;
 }
   
-// ===== 3. EVENT LISTENERS =====
+// ===== 4. EVENT LISTENERS =====
 searchForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
