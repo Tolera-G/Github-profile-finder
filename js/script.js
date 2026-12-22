@@ -43,7 +43,12 @@ function hideProfile() {
 const API_URL = "https://api.github.com/users/";
 
 async function getGitHubUser(username) {
-  const response = await fetch(API_URL + encodeURIComponent(username));
+    let response;
+  try {
+    response = await fetch(API_URL + encodeURIComponent(username));
+  } catch (error) {
+    throw new Error("Network problem. Check your internet connection and try again.");
+  }
     if (response.status === 404) {
     throw new Error('User "' + username + '" was not found.');
   }
