@@ -81,7 +81,10 @@ searchForm.addEventListener("submit", async function (event) {
     return;
   }
 
-  clearStatus();
+    try {
     const user = await getGitHubUser(username);
-  console.log(user);
+    console.log(user);
+  } catch (error) {
+    showError(error.message);
+  }
 });
