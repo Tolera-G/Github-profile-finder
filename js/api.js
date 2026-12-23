@@ -1,7 +1,7 @@
 // ===== 3. API =====
 const API_URL = "https://api.github.com/users/";
 
-async function getGitHubUser(username) {
+export async function getGitHubUser(username) {
   let response;
   try {
     response = await fetch(API_URL + encodeURIComponent(username));
