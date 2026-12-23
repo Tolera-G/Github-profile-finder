@@ -22,34 +22,3 @@ async function getGitHubUser(username) {
   const data = await response.json();
   return data;
 }
-  
-// ===== 4. EVENT LISTENERS =====
-searchForm.addEventListener("submit", async function (event) {
-  event.preventDefault();
-
-  const username = usernameInput.value.trim();
-
-  if (username === "") {
-    showError("Please enter a GitHub username.");
-    return;
-  }
-
-  const validUsername = /^[a-zA-Z0-9-]{1,39}$/;
-  if (!validUsername.test(username)) {
-    showError("Usernames use only letters, numbers and hyphens (max 39).");
-    return;
-  }
-
-  showLoading();
-  hideProfile();
-
-    try {
-    const user = await getGitHubUser(username);
-    renderProfile(user);
-    clearStatus();
-  } catch (error) {
-    showError(error.message);
-  } finally {
-    hideLoading();
-  }
-});
