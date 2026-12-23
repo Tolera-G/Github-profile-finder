@@ -44,6 +44,8 @@ function renderProfile(user) {
   avatarEl.src = user.avatar_url;
   avatarEl.alt = "Avatar of " + user.login;
   nameEl.textContent = user.name ?? user.login;
+  profileLinkEl.href = user.html_url;
+  profileLinkEl.textContent = "@" + user.login;
   profileEl.hidden = false;
 }
 // ===== 3. API =====
