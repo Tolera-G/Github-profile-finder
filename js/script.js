@@ -81,15 +81,17 @@ searchForm.addEventListener("submit", async function (event) {
     showError("Usernames use only letters, numbers and hyphens (max 39).");
     return;
   }
-     showLoading();
-     hideProfile();
-   try {
+
+  showLoading();
+  hideProfile();
+
+  try {
     const user = await getGitHubUser(username);
     console.log(user);
-        clearStatus();
+    clearStatus();
   } catch (error) {
     showError(error.message);
-   } finally {
+  } finally {
     hideLoading();
   }
 });
