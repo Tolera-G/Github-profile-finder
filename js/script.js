@@ -91,9 +91,9 @@ searchForm.addEventListener("submit", async function (event) {
   showLoading();
   hideProfile();
 
-  try {
+    try {
     const user = await getGitHubUser(username);
-    console.log(user);
+    renderProfile(user);
     clearStatus();
   } catch (error) {
     showError(error.message);
