@@ -35,6 +35,7 @@ function showLoading() {
 function hideLoading() {
   searchButton.disabled = false;
   usernameInput.disabled = false;
+  usernameInput.focus();
 }
 function hideProfile() {
   profileEl.hidden = true;
