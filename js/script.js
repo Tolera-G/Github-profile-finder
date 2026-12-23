@@ -86,5 +86,7 @@ searchForm.addEventListener("submit", async function (event) {
     console.log(user);
   } catch (error) {
     showError(error.message);
+   } finally {
+    hideLoading();
   }
 });
