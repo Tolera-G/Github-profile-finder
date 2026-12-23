@@ -46,6 +46,7 @@ function renderProfile(user) {
   nameEl.textContent = user.name ?? user.login;
   profileLinkEl.href = user.html_url;
   profileLinkEl.textContent = "@" + user.login;
+  bioEl.textContent = user.bio?.trim() || "This user has no bio.";
   profileEl.hidden = false;
 }
 // ===== 3. API =====
