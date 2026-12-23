@@ -47,6 +47,9 @@ function renderProfile(user) {
   profileLinkEl.href = user.html_url;
   profileLinkEl.textContent = "@" + user.login;
   bioEl.textContent = user.bio?.trim() || "This user has no bio.";
+  followersEl.textContent = user.followers;
+  followingEl.textContent = user.following;
+  reposEl.textContent = user.public_repos;
   profileEl.hidden = false;
 }
 // ===== 3. API =====
