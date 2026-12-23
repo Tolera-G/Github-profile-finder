@@ -40,6 +40,12 @@ function hideLoading() {
 function hideProfile() {
   profileEl.hidden = true;
 }
+function renderProfile(user) {
+  avatarEl.src = user.avatar_url;
+  avatarEl.alt = "Avatar of " + user.login;
+  nameEl.textContent = user.name ?? user.login;
+  profileEl.hidden = false;
+}
 // ===== 3. API =====
 const API_URL = "https://api.github.com/users/";
 
