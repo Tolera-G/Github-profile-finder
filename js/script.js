@@ -64,7 +64,7 @@ function renderProfile(user) {
   profileEl.hidden = false;
 }
   
-// ===== 4. EVENT LISTENERS =====
+// ===== 3. EVENT LISTENERS =====
 searchForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
