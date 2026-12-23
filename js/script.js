@@ -39,6 +39,12 @@ function hideLoading() {
 }
 function hideProfile() {
   profileEl.hidden = true;
+  avatarEl.src = "";
+  avatarEl.alt = "";
+  nameEl.textContent = "";
+  profileLinkEl.textContent = "";
+  profileLinkEl.removeAttribute("href");
+  bioEl.textContent = "";
 }
 function renderProfile(user) {
   avatarEl.src = user.avatar_url;
