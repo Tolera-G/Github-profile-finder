@@ -65,7 +65,7 @@ async function getGitHubUser(username) {
 }
   
 // ===== 4. EVENT LISTENERS =====
-searchForm.addEventListener("submit", function (event) {
+searchForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
   const username = usernameInput.value.trim();
@@ -82,5 +82,6 @@ searchForm.addEventListener("submit", function (event) {
   }
 
   clearStatus();
-  console.log("Searching for:", username);
+    const user = await getGitHubUser(username);
+  console.log(user);
 });
