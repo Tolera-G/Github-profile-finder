@@ -50,12 +50,16 @@ function renderProfile(user) {
   avatarEl.src = user.avatar_url;
   avatarEl.alt = "Avatar of " + user.login;
   nameEl.textContent = user.name ?? user.login;
+
   profileLinkEl.href = user.html_url;
   profileLinkEl.textContent = "@" + user.login;
+
   bioEl.textContent = user.bio?.trim() || "This user has no bio.";
+
   followersEl.textContent = (user.followers ?? 0).toLocaleString();
   followingEl.textContent = (user.following ?? 0).toLocaleString();
   reposEl.textContent = (user.public_repos ?? 0).toLocaleString();
+
   profileEl.hidden = false;
 }
 // ===== 3. API =====
