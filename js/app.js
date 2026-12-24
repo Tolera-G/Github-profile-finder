@@ -153,3 +153,14 @@ searchForm.addEventListener("submit", async function (event) {
 });
 // ===== 5. STARTUP =====
 renderRecent();
+function addRecent(username) {
+  const lower = username.toLowerCase();
+
+  const others = recentSearches.filter(function (name) {
+    return name.toLowerCase() !== lower;
+  });
+
+  recentSearches = [username, ...others].slice(0, MAX_RECENT);
+  saveRecent();
+  renderRecent();
+}
