@@ -105,7 +105,22 @@ function saveRecent() {
   localStorage.setItem(RECENT_KEY, JSON.stringify(recentSearches));
 }
 let recentSearches = loadRecent();
-  
+function renderRecent() {
+  recentListEl.innerHTML = "";
+  recentEl.hidden = recentSearches.length === 0;
+
+  recentSearches.forEach(function (name) {
+    const li = document.createElement("li");
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    button.dataset.username = name;
+
+    li.append(button);
+    recentListEl.append(li);
+  });
+}
 // ===== 4. EVENT LISTENERS =====
 searchForm.addEventListener("submit", async function (event) {
   event.preventDefault();
