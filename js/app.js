@@ -101,7 +101,9 @@ function loadRecent() {
     return [];
   }
 }
-
+function saveRecent() {
+  localStorage.setItem(RECENT_KEY, JSON.stringify(recentSearches));
+}
 let recentSearches = loadRecent();
   
 // ===== 4. EVENT LISTENERS =====
