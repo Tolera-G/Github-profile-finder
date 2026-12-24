@@ -124,11 +124,7 @@ function renderRecent() {
   });
 }
 // ===== 4. EVENT LISTENERS =====
-searchForm.addEventListener("submit", async function (event) {
-  event.preventDefault();
-
-  const username = usernameInput.value.trim();
-
+async function searchUser(username) {
   if (username === "") {
     showError("Please enter a GitHub username.");
     return;
@@ -143,15 +139,21 @@ searchForm.addEventListener("submit", async function (event) {
   showLoading();
   hideProfile();
 
-    try {
+  try {
     const user = await getGitHubUser(username);
     renderProfile(user);
+    addRecent(user.login);
     clearStatus();
   } catch (error) {
     showError(error.message);
   } finally {
     hideLoading();
   }
+}
+
+searchForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  searchUser(usernameInput.value.trim());
 });
 // ===== 5. STARTUP =====
 renderRecent();
