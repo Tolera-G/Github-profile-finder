@@ -61,7 +61,9 @@ function renderProfile(user) {
   reposEl.textContent = (user.public_repos ?? 0).toLocaleString();
 
   profileEl.hidden = false;
+  addRecent(user.login);
 }
+    
 // ===== 3. API =====
 const API_URL = "https://api.github.com/users/";
 
