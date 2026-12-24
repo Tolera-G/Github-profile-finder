@@ -86,6 +86,23 @@ async function getGitHubUser(username) {
   const data = await response.json();
   return data;
 }
+// ===== 3. RECENT SEARCHES =====
+const RECENT_KEY = "profileFinderRecent";
+const MAX_RECENT = 5;
+
+function loadRecent() {
+  try {
+    const saved = localStorage.getItem(RECENT_KEY);
+    if (saved === null) return [];
+
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+let recentSearches = loadRecent();
   
 // ===== 4. EVENT LISTENERS =====
 searchForm.addEventListener("submit", async function (event) {
