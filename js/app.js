@@ -168,3 +168,11 @@ function addRecent(username) {
   saveRecent();
   renderRecent();
 }
+recentListEl.addEventListener("click", function (event) {
+  const button = event.target.closest("button");
+  if (!button) return;
+
+  const username = button.dataset.username;
+  usernameInput.value = username;
+  searchUser(username);
+});
