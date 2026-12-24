@@ -1,3 +1,4 @@
+import { getGitHubUser } from "./api.js";
 // ===== 1. DOM SELECTORS =====
 const searchForm = document.querySelector("#search-form");
 const usernameInput = document.querySelector("#username-input");
