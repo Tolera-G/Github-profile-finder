@@ -151,3 +151,5 @@ searchForm.addEventListener("submit", async function (event) {
     hideLoading();
   }
 });
+// ===== 5. STARTUP =====
+renderRecent();
