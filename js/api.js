@@ -1,4 +1,6 @@
 // ===== 3. API =====
+const USE_SAMPLE_DATA = false;
+
 const API_URL = "https://api.github.com/users/";
 
 export async function getGitHubUser(username) {
