@@ -2,6 +2,8 @@
 
 Type a GitHub username and see that person's public profile: avatar, name, bio, followers, following and repository count. The app shows clear loading and error messages and remembers your recent searches.
 
+**Live demo:** [https://tolera-g.github.io/Github-profile-finder/](https://tolera-g.github.io/Github-profile-finder/)
+
 ![GitHub Profile Finder screenshot](assets/screenshot.png)
 
 ## Features
